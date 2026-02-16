@@ -1,0 +1,320 @@
+/* Rule Assistant Panel Styles - Using theme colors from useTheme() */
+
+.rule-assistant-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Header */
+.rac-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.rac-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Error Display */
+.rac-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-left: 4px solid;
+  font-size: 12px;
+}
+
+.rac-error button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+}
+
+/* Content Area */
+.rac-content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chat Messages */
+.rac-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rac-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border-left: 3px solid;
+  font-size: 13px;
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rac-message-user {
+  border-left-color: #3b82f6;
+}
+
+.rac-message-assistant {
+  border-left-color: #10b981;
+}
+
+.rac-message-loading {
+  border-left-color: #f59e0b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rac-message-role {
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.rac-message-content {
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.rac-message-rule-indicator {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rac-message-error {
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  margin-top: 4px;
+}
+
+.rac-message-time {
+  font-size: 10px;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+/* Loading Spinner */
+.rac-loading-spinner {
+  display: flex;
+  gap: 4px;
+}
+
+.rac-loading-spinner span {
+  width: 6px;
+  height: 6px;
+  background: #f59e0b;
+  border-radius: 50%;
+  animation: pulse 1.4s infinite;
+}
+
+.rac-loading-spinner span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.rac-loading-spinner span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Templates */
+.rac-templates {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.rac-templates-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rac-templates-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.rac-template-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.rac-template-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.1);
+}
+
+.rac-template-name {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.rac-template-description {
+  font-size: 11px;
+  line-height: 1.3;
+  opacity: 0.8;
+}
+
+.rac-template-keywords {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.rac-templates-hint {
+  font-size: 11px;
+  padding: 8px;
+  border-radius: 4px;
+  border-left: 2px solid #f59e0b;
+  opacity: 0.8;
+}
+
+/* Preview */
+.rac-preview {
+  padding: 12px;
+  border-top: 1px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 150px;
+  overflow: hidden;
+}
+
+.rac-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rac-preview-header h4 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rac-preview-json {
+  flex: 1;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 10px;
+  overflow-y: auto;
+  font-family: 'Monaco', 'Courier New', monospace;
+  line-height: 1.3;
+}
+
+/* Input Area */
+.rac-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid;
+}
+
+.rac-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: inherit;
+  resize: none;
+}
+
+.rac-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.rac-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Scrollbar */
+.rac-chat-messages::-webkit-scrollbar,
+.rac-preview-json::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rac-chat-messages::-webkit-scrollbar-track,
+.rac-preview-json::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rac-chat-messages::-webkit-scrollbar-thumb,
+.rac-preview-json::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.rac-chat-messages::-webkit-scrollbar-thumb:hover,
+.rac-preview-json::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .rac-templates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rac-input {
+    font-size: 14px; /* iOS prevents zoom with < 16px */
+  }
+}

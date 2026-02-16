@@ -1,0 +1,77 @@
+/* Theme CSS Variables and Styling */
+
+:root {
+  /* Default to dark theme */
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #191919;
+  --bg-tertiary: #2d2d2d;
+  --text-primary: #e0e0e0;
+  --text-secondary: #999999;
+  --text-tertiary: #666666;
+  --border: #2d2d2d;
+  --border-light: #404040;
+  --brand-red: #c83a1e;
+  --brand-red-hover: #a82f1c;
+  --brand-red-dark: #8b2313;
+  --success-green: #3dbf77;
+  --error-red: #d84c3d;
+  --warning-orange: #d89b3d;
+  --panel-bg: #191919;
+  --panel-alt: #252525;
+  --tab-bg: #0f0f0f;
+  --tab-border: #c83a1e;
+}
+
+/* Light theme variables */
+[data-theme='light'] {
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f8f8f8;
+  --text-primary: #0a0a0a;
+  --text-secondary: #333333;
+  --text-tertiary: #666666;
+  --border: #e8e8e8;
+  --border-light: #f0f0f0;
+  --brand-red: #a83a1e;
+  --brand-red-hover: #8b2f17;
+  --brand-red-dark: #6b1f0d;
+  --success-green: #2e8b57;
+  --error-red: #c74a3a;
+  --warning-orange: #c7703a;
+  --panel-bg: #ffffff;
+  --panel-alt: #f8f8f8;
+  --tab-bg: #fafafa;
+  --tab-border: #a83a1e;
+}
+
+/* Dark theme variables (explicit) */
+[data-theme='dark'] {
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #191919;
+  --bg-tertiary: #2d2d2d;
+  --text-primary: #e0e0e0;
+  --text-secondary: #999999;
+  --text-tertiary: #666666;
+  --border: #2d2d2d;
+  --border-light: #404040;
+  --brand-red: #c83a1e;
+  --brand-red-hover: #a82f1c;
+  --brand-red-dark: #8b2313;
+  --success-green: #3dbf77;
+  --error-red: #d84c3d;
+  --warning-orange: #d89b3d;
+  --panel-bg: #191919;
+  --panel-alt: #252525;
+  --tab-bg: #0f0f0f;
+  --tab-border: #c83a1e;
+}
+
+/* Smooth theme transitions */
+* {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+/* Ensure transitions don't apply on initial load */
+body.theme-loaded * {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}

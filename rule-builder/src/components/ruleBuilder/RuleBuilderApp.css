@@ -1,0 +1,15 @@
+/* Resize handle between panels — invisible but draggable */
+[role='separator'] {
+  background: transparent;
+  flex-shrink: 0;
+}
+
+[role='separator'][aria-orientation='horizontal'] {
+  width: 5px !important;
+  cursor: col-resize;
+}
+
+[role='separator'][aria-orientation='vertical'] {
+  height: 5px !important;
+  cursor: row-resize;
+}

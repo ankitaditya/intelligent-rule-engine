@@ -1,0 +1,120 @@
+services:
+
+  # Redis - Message broker for Celery
+  redis:
+    image: redis:7-alpine
+    container_name: fctg-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - fctg-network
+
+  # Celery Worker 1
+  celery-worker-1:
+    build: .
+    container_name: fctg-celery-worker-1
+    command: python -m src.celery.celery_worker
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      CELERY_LOG_LEVEL: INFO
+      CELERY_WORKER_CONCURRENCY: 2
+      COSMOS_ENDPOINT: [ENDPOINT]
+      COSMOS_KEY: [COSMOS_KEY]
+      COSMOS_DATABASE: intelligent_rule_engine
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - .:/app
+    networks:
+      - fctg-network
+    restart: unless-stopped
+
+  # Celery Worker 2 (optional - for scaling)
+  celery-worker-2:
+    build: .
+    container_name: fctg-celery-worker-2
+    command: python -m src.celery.celery_worker
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      CELERY_LOG_LEVEL: INFO
+      CELERY_WORKER_CONCURRENCY: 2
+      COSMOS_ENDPOINT: [ENDPOINT]
+      COSMOS_KEY: [COSMOS_KEY]
+      COSMOS_DATABASE: intelligent_rule_engine
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - .:/app
+    networks:
+      - fctg-network
+    restart: unless-stopped
+
+  # Flower - Celery monitoring UI
+  flower:
+    build: .
+    container_name: fctg-flower
+    command: celery -A src.celery.celery_app flower --port=5555 --broker=redis://redis:6379/0
+    ports:
+      - "5555:5555"
+    depends_on:
+      redis:
+        condition: service_healthy
+      celery-worker-1:
+        condition: service_started
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      COSMOS_ENDPOINT: [ENDPOINT]
+      COSMOS_KEY: [COSMOS_KEY]
+      COSMOS_DATABASE: intelligent_rule_engine
+      PYTHONUNBUFFERED: 1
+      PYTHONPATH: /app
+    volumes:
+      - .:/app
+    networks:
+      - fctg-network
+    restart: unless-stopped
+
+  # FastAPI Backend
+  fastapi:
+    build: .
+    container_name: fctg-fastapi
+    command: uvicorn main_api:app --host 0.0.0.0 --port 8001 --reload
+    ports:
+      - "8001:8001"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      COSMOS_ENDPOINT: [ENDPOINT]
+      COSMOS_KEY: [COSMOS_KEY]
+      COSMOS_DATABASE: intelligent_rule_engine
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - .:/app
+    networks:
+      - fctg-network
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+
+networks:
+  fctg-network:
+    driver: bridge

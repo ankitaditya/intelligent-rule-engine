@@ -1,0 +1,159 @@
+{
+  "disputes_chargebacks.vcc_overcharge": {
+    "class_name": "disputes_chargebacks.vcc_overcharge",
+    "version_id": "v4",
+    "active": true,
+    "created_at": "2026-02-08T14:41:56.811857+00:00",
+    "created_by": "api",
+    "description": "Updated criteria for disputes_chargebacks.vcc_overcharge",
+    "rule": {
+      "op": "OR",
+      "left": {
+        "op": "AND",
+        "left": {
+          "op": "OR",
+          "left": {
+            "keyword": "vcc"
+          },
+          "right": {
+            "regex": "virtual.?card"
+          }
+        },
+        "right": {
+          "op": "OR",
+          "left": {
+            "keyword": "overcharge"
+          },
+          "right": {
+            "regex": "over.?charg"
+          }
+        }
+      },
+      "right": {
+        "genai": {
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 0.1,
+          "system_prompt": "You are an AP case classifier. Identify if the text refers to a VCC overcharge scenario.",
+          "query": "query: Does this description indicate a virtual card overcharge issue? Respond true or false., Text: {{input}}"
+        }
+      }
+    }
+  },
+  "invoice_payment_processing.payment_status_query": {
+    "class_name": "invoice_payment_processing.payment_status_query",
+    "version_id": "v4",
+    "active": true,
+    "created_at": "2026-02-08T14:43:36.609944+00:00",
+    "created_by": "api",
+    "description": "Updated criteria for invoice_payment_processing.payment_status_query",
+    "rule": {
+      "op": "OR",
+      "left": {
+        "op": "OR",
+        "left": {
+          "keyword": "payment status"
+        },
+        "right": {
+          "regex": "status.?of.?payment"
+        }
+      },
+      "right": {
+        "genai": {
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 0.1,
+          "system_prompt": "You classify AP tickets. Determine if the user is asking about payment status.",
+          "query": "Query: Is the user asking for the status of a payment? Respond true or false., Text: {{input}}"
+        }
+      }
+    }
+  },
+  "accruals_accounting.no_accrual": {
+    "class_name": "accruals_accounting.no_accrual",
+    "version_id": "v3",
+    "active": true,
+    "created_at": "2026-02-08T14:45:02.617815+00:00",
+    "created_by": "api",
+    "description": "Updated criteria for accruals_accounting.no_accrual",
+    "rule": {
+      "op": "OR",
+      "left": {
+        "op": "OR",
+        "left": {
+          "keyword": "no accrual"
+        },
+        "right": {
+          "regex": "accrual (not posted|missing|unavailable)"
+        }
+      },
+      "right": {
+        "genai": {
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 0.1,
+          "system_prompt": "You classify accounting issues. Determine if accrual is missing or not posted.",
+          "query": "Query: Is the description indicating that accrual is missing or unavailable? Respond true or false., Text: {{input}}"
+        }
+      }
+    }
+  },
+  "vendor_master_data.vendor_info_change": {
+    "class_name": "vendor_master_data.vendor_info_change",
+    "version_id": "v3",
+    "active": true,
+    "created_at": "2026-02-08T14:45:56.019835+00:00",
+    "created_by": "api",
+    "description": "Updated criteria for vendor_master_data.vendor_info_change",
+    "rule": {
+      "op": "OR",
+      "left": {
+        "op": "OR",
+        "left": {
+          "keyword": "vendor info change"
+        },
+        "right": {
+          "regex": "vendor (details|information) update"
+        }
+      },
+      "right": {
+        "genai": {
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 0.1,
+          "system_prompt": "You classify vendor master data tickets. Identify vendor information update requests.",
+          "query": "Query: Does the user describe a change or update in vendor information? Respond true or false., Text: {{input}}"
+        }
+      }
+    }
+  },
+  "invoice_rejections_errors.load_error": {
+    "class_name": "invoice_rejections_errors.load_error",
+    "version_id": "v3",
+    "active": true,
+    "created_at": "2026-02-08T14:47:08.100846+00:00",
+    "created_by": "api",
+    "description": "Updated criteria for invoice_rejections_errors.load_error",
+    "rule": {
+      "op": "OR",
+      "left": {
+        "op": "OR",
+        "left": {
+          "keyword": "load error"
+        },
+        "right": {
+          "regex": "loading.?error"
+        }
+      },
+      "right": {
+        "genai": {
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 0.1,
+          "system_prompt": "You are an AP issue classifier. Detect invoice loading or processing errors.",
+          "query": "Query: Does this description mention an invoice load or loading error? Respond true or false., Text: {{input}}"
+        }
+      }
+    }
+  }
+}

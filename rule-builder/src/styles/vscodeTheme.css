@@ -1,0 +1,130 @@
+/* VSCode Theme CSS - Provides CSS variables and styling */
+
+/* Root variables - Using VSCode's default color scheme */
+:root {
+  /* Typography */
+  --font-family-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  
+  /* Spacing - consistent with VSCode */
+  --spacing-xs: 2px;
+  --spacing-sm: 4px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-xxl: 24px;
+  
+  /* Border radius */
+  --border-radius-sm: 2px;
+  --border-radius-md: 4px;
+  --border-radius-lg: 6px;
+  
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15);
+  
+  /* VSCode Colors - Light Mode Defaults */
+  --vscode-editor-background: #ffffff;
+  --vscode-editor-foreground: #333333;
+  --vscode-sideBar-background: #f3f3f3;
+  --vscode-button-background: #0e639c;
+  --vscode-button-foreground: #ffffff;
+  --vscode-button-hoverBackground: #1177bb;
+  --vscode-button-secondaryBackground: #5a5a5a;
+  --vscode-button-secondaryForeground: #ffffff;
+  --vscode-button-secondaryHoverBackground: #707070;
+  --vscode-input-background: #ffffff;
+  --vscode-input-foreground: #333333;
+  --vscode-input-border: #cccccc;
+  --vscode-editorGroup-border: #e0e0e0;
+  --vscode-focusBorder: #0e639c;
+  --vscode-errorForeground: #e81123;
+  --vscode-warningForeground: #ff8800;
+  --vscode-successForeground: #107c10;
+  --vscode-descriptionForeground: #999999;
+  --vscode-inputValidation-errorBackground: #f2dede;
+  --vscode-inputValidation-errorBorder: #ebccd1;
+  --vscode-inputValidation-successBackground: #dff0d8;
+  --vscode-inputValidation-successBorder: #d6e9c6;
+}
+
+/* Button styling */
+vs-button {
+  font-family: var(--font-family-system);
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  min-height: 26px;
+  transition: all 150ms ease-in-out;
+}
+
+vs-button:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+vs-button:active {
+  transform: scale(0.98);
+}
+
+vs-button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Text area styling */
+vs-text-area {
+  font-family: var(--font-family-system);
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+}
+
+/* Text field styling */
+vs-text-field {
+  font-family: var(--font-family-system);
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+}
+
+/* Divider styling */
+vs-divider {
+  margin: var(--spacing-md) 0;
+}
+
+/* Codicon sizing */
+.codicon {
+  font-family: 'codicon' !important;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--spacing-sm);
+}
+
+.codicon-small {
+  font-size: 14px;
+}
+
+.codicon-medium {
+  font-size: 16px;
+}
+
+.codicon-large {
+  font-size: 20px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  vs-button {
+    border: 1px solid currentColor;
+  }
+  
+  vs-text-area,
+  vs-text-field {
+    border: 1px solid currentColor;
+  }
+}

@@ -1,0 +1,288 @@
+/**
+ * API Key Settings Styles
+ * Consistent styling with CacheSettings
+ */
+
+.api-key-settings {
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.api-key-card {
+  flex: 1;
+  min-width: 400px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.api-key-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.api-key-description {
+  font-size: 0.875rem;
+  color: #b0b0b0;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Create Section */
+.api-key-create-section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.api-key-input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.api-key-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-family: 'Monaco', 'Menlo', monospace;
+  transition: all 0.2s;
+}
+
+.api-key-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.api-key-create-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.api-key-create-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Warning/Alert Box */
+.api-key-warning,
+.api-key-delete-warning,
+.api-key-new-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+
+.api-key-warning p,
+.api-key-delete-warning p,
+.api-key-new-message p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Keys List */
+.api-key-list {
+  margin-bottom: 24px;
+}
+
+.api-key-list-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Key Item */
+.api-key-item {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+
+.api-key-item:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.api-key-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.api-key-item-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.api-key-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.api-key-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.api-key-action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.api-key-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Key Display */
+.api-key-item-display {
+  margin-bottom: 10px;
+}
+
+.api-key-display-code {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: 'Monaco', 'Menlo', monospace;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+/* Empty State */
+.api-key-empty {
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 0.875rem;
+  opacity: 0.6;
+}
+
+/* Usage Section */
+.api-key-usage {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.api-key-usage-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.api-key-usage-code {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-family: 'Monaco', 'Menlo', monospace;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+}
+
+.api-key-copy-example-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.api-key-copy-example-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .api-key-settings {
+    flex-direction: column;
+  }
+
+  .api-key-card {
+    min-width: 100%;
+  }
+
+  .api-key-input-group {
+    flex-direction: column;
+  }
+
+  .api-key-input {
+    width: 100%;
+  }
+
+  .api-key-create-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Animation for copy feedback */
+@keyframes copyPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.api-key-action-btn[style*="color: rgb(34, 197, 94)"] {
+  animation: copyPulse 0.3s ease-out;
+}
